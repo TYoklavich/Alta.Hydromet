@@ -364,7 +364,7 @@ const MIN = 60e3, HOUR = 3600e3, DAY = 86400e3;
 const SUSPECT_MM_PER_10 = 10, CORROB_MS = 30 * MIN, GAP_MS = 30 * MIN, PARTIAL_MS = 25 * MIN, REFETCH_MS = 72 * HOUR;
 const COUNTY_BASE = 'https://raw.githubusercontent.com/Tyler-Y42/Alta.Hydromet/data/county/';
 const AWDB = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1';
-const mesoLink = id => `https://mesowest.utah.edu/cgi-bin/droman/meso_base_dyn.cgi?stn=${id}`;
+const mesoLink = id => `https://viewer.synopticdata.com/table/${id}/basic-weather/now`;  // MesoWest station pages shut down Dec 31 2026
 
 // role: gauge (LCC precip), neighbor (BCC precip, comparison only), met (no precip used)
 // group: albion (Albion Basin and Alta, the focus), canyon (lower canyon and ridge, context), bcc (Big Cottonwood, comparison)
@@ -1010,7 +1010,7 @@ function readHash() {
   const w = h.get('w') || '72h'; S.win = { preset: w, ...windowFromPreset(w) };
 }
 function writeHash() { const st = x => localInput(x).replace(/[-T:]/g, ''); history.replaceState(null, '', location.pathname + location.search + '#' + (S.win.preset === 'custom' ? `s=${st(S.win.a)}&e=${st(S.win.b)}` : `w=${S.win.preset}`)); }
-const SRC = { syn: ['MesoWest', 'https://mesowest.utah.edu/'], radar: ['Radar', 'https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/'], mrms: ['MRMS', 'https://mesonet.agron.iastate.edu/GIS/rasters.php?rid=5'], county: ['County gauges', 'https://rain-flow.saltlakecounty.gov/'], usgs: ['USGS', 'https://waterdata.usgs.gov/monitoring-location/USGS-10168000/'], snotel: ['SNOTEL', 'https://nwcc-apps.sc.egov.usda.gov/imap/'] };
+const SRC = { syn: ['MesoWest', 'https://viewer.synopticdata.com/mw'], radar: ['Radar', 'https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/'], mrms: ['MRMS', 'https://mesonet.agron.iastate.edu/GIS/rasters.php?rid=5'], county: ['County gauges', 'https://rain-flow.saltlakecounty.gov/'], usgs: ['USGS', 'https://waterdata.usgs.gov/monitoring-location/USGS-10168000/'], snotel: ['SNOTEL', 'https://nwcc-apps.sc.egov.usda.gov/imap/'] };
 function setStatus(k, cls, msg) { S.status[k] = { cls, msg }; document.getElementById('status').innerHTML = Object.entries(S.status).map(([k2, s]) => `<span class="${s.cls}"><a href="${SRC[k2][1]}" target="_blank" rel="noopener">${SRC[k2][0]}</a> ${s.msg}</span>`).join(' '); }
 
 /* ======================================================================
