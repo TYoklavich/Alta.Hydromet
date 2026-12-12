@@ -349,7 +349,6 @@
 <footer id="sources"></footer>
 </div>
 
-<script src="keys.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -359,7 +358,8 @@
    Configuration
    ====================================================================== */
 const TZ = 'America/Denver';
-const TOKEN = (window.WEATHER_KEYS || {}).MESOWEST_TOKEN || '';
+// The Synoptic token stays in the dashboard-data Cloudflare worker (scripts/dashboard_data_worker.js)
+const DATA_PROXY = 'https://dashboard-data.tyleryok01.workers.dev';
 const MIN = 60e3, HOUR = 3600e3, DAY = 86400e3;
 const SUSPECT_MM_PER_10 = 10, CORROB_MS = 30 * MIN, GAP_MS = 30 * MIN, PARTIAL_MS = 25 * MIN, REFETCH_MS = 72 * HOUR;
 const COUNTY_BASE = 'https://raw.githubusercontent.com/Tyler-Y42/Alta.Hydromet/data/county/';
@@ -515,7 +515,7 @@ async function pool(items, n, fn) {
    ====================================================================== */
 const SYN_VARS = 'precip_accum,precip_accum_ten_minute,precip_accum_one_hour,air_temp,relative_humidity,snow_depth,solar_radiation,wind_speed,wind_gust,weather_cond_code';
 const synCache = new Map();
-const synURL = (a, b) => `https://api.synopticdata.com/v2/stations/timeseries?stid=${STATIONS.map(s => s.id).join(',')}&start=${synStamp(a)}&end=${synStamp(b)}&vars=${SYN_VARS}&obtimezone=UTC&units=metric&token=${TOKEN}`;
+const synURL = (a, b) => `${DATA_PROXY}/synoptic?stid=${STATIONS.map(s => s.id).join(',')}&start=${synStamp(a)}&end=${synStamp(b)}&vars=${SYN_VARS}&obtimezone=UTC&units=metric`;
 async function fetchSynChunk(a, b) {
   const d = await fetchJSON(synURL(a, b));
   const code = d && d.SUMMARY && d.SUMMARY.RESPONSE_CODE;
@@ -545,7 +545,6 @@ function mergeStations(chunks) {
   return out;
 }
 async function loadSynoptic(a, b) {
-  if (!TOKEN) throw new Error('no MesoWest token in keys.js');
   const now = Date.now(), chunks = [];
   for (let s = Math.floor(a / DAY) * DAY; s < b; s += 14 * DAY) chunks.push([Math.max(a, s), Math.min(b, s + 14 * DAY)]);
   const lists = await pool(chunks, 3, async ([s, e]) => {

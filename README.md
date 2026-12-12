@@ -8,7 +8,9 @@ text readout for field notes, with CSV export of the processed series.
 
 ## Files
 - `index.html`: the whole page (QC, storm detection, charts, self test). No build step.
-- `keys.js`: MesoWest / Synoptic token (public by design, read only).
+- `scripts/dashboard_data_worker.js`: the `dashboard-data` Cloudflare Worker. It holds the Synoptic token and
+  PurpleAir key for all of Tyler's weather pages (Alta, Sagehen, Tule, Westmin, kiosk, St George, Snowcast),
+  so no key is in any page or repo. Its setup steps and the station and variable lists are in the file.
 - `scripts/fetch_county.py`: copies Salt Lake County Flood Control gauges (Contrail portal) to JSON.
 - `.github/workflows/county.yml`: runs that script every 15 min and force pushes the `data` branch
   (one commit, no history buildup). Run it by hand with a `since=YYYY-MM` input to backfill.
@@ -16,7 +18,7 @@ text readout for field notes, with CSV export of the processed series.
 ## Sources
 | Data | Source | How |
 |---|---|---|
-| Precip, temp, wind, snow depth | Synoptic timeseries API (PC064, AGD, PC056, ELBUT, SPC, UTALC, ATH20, HDP) | browser, CORS |
+| Precip, temp, wind, snow depth | Synoptic timeseries API (PC064, AGD, PC056, ELBUT, SPC, UTALC, ATH20, HDP) | browser, through the worker |
 | SNOTEL daily | NRCS AWDB REST (766, 366, 628) | browser, CORS |
 | LCC @ Tanners Flat, BCC @ Canyon Mouth, LCC @ Crestwood, LCC @ 300 W | Salt Lake County Contrail | GitHub Action to `data` branch (portal has no CORS and needs a guest session) |
 | LCC @ Jordan R. | USGS NWIS IV 10168000 (archive host for windows older than ~110 d; OGC API fallback) | browser, CORS |
