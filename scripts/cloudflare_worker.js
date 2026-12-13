@@ -5,11 +5,11 @@
 // Setup (Cloudflare dashboard):
 //   1. Workers & Pages > Create > Worker, name it alta-hydromet-cron, deploy, then Edit code and paste this file.
 //   2. Settings > Variables and Secrets > Add > type Secret, name GH_TOKEN, value: a GitHub
-//      fine-grained token limited to Tyler-Y42/Alta.Hydromet with Actions: Read and write.
+//      fine-grained token limited to TYoklavich/Alta.Hydromet with Actions: Read and write.
 //   3. Settings > Trigger events > Cron Triggers > add  2,17,32,47 * * * *   (UTC, off the top of the hour)
 // Opening the Worker's URL only reports status; it never starts a run.
 
-const REPO = 'Tyler-Y42/Alta.Hydromet';
+const REPO = 'TYoklavich/Alta.Hydromet';
 const WORKFLOW = 'county.yml';
 
 async function dispatch(env) {

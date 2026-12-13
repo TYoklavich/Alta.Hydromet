@@ -37,7 +37,7 @@ const VARS = new Set([
 ]);
 
 const ORIGINS = new Set([
-  'https://tyler-y42.github.io',
+  'https://tyoklavich.github.io',
   'https://snowcast.win',
   'https://www.snowcast.win',
   'http://localhost:8743',   // local previews

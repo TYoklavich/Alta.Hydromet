@@ -362,7 +362,7 @@ const TZ = 'America/Denver';
 const DATA_PROXY = 'https://dashboard-data.tyleryok01.workers.dev';
 const MIN = 60e3, HOUR = 3600e3, DAY = 86400e3;
 const SUSPECT_MM_PER_10 = 10, CORROB_MS = 30 * MIN, GAP_MS = 30 * MIN, PARTIAL_MS = 25 * MIN, REFETCH_MS = 72 * HOUR;
-const COUNTY_BASE = 'https://raw.githubusercontent.com/Tyler-Y42/Alta.Hydromet/data/county/';
+const COUNTY_BASE = 'https://raw.githubusercontent.com/TYoklavich/Alta.Hydromet/data/county/';
 const AWDB = 'https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1';
 const mesoLink = id => `https://viewer.synopticdata.com/table/${id}/basic-weather/now`;  // MesoWest station pages shut down Dec 31 2026
 
@@ -1921,8 +1921,8 @@ function initUI() {
   document.getElementById('sources').innerHTML = [
     `Sources. Gauges and weather: ${STATIONS.map(s => `<a href="${mesoLink(s.id)}" target="_blank" rel="noopener">${s.id}</a>`).join(', ')} via the <a href="https://docs.synopticdata.com/services/time-series" target="_blank" rel="noopener">Synoptic API</a>.`,
     `Radar: <a href="https://mesonet.agron.iastate.edu/docs/nexrad_mosaic/" target="_blank" rel="noopener">IEM NEXRAD mosaic</a>. Snowpack: NRCS SNOTEL ${SNOTEL.map(s => `<a href="${snotelLink(s.num)}" target="_blank" rel="noopener">${s.name}</a>`).join(', ')} via <a href="https://wcc.sc.egov.usda.gov/awdbRestApi/swagger-ui/index.html" target="_blank" rel="noopener">AWDB</a>.`,
-    `Streamflow: <a href="https://rain-flow.saltlakecounty.gov/" target="_blank" rel="noopener">Salt Lake County Flood Control</a> (copied every 15 min to this site's <a href="https://github.com/Tyler-Y42/Alta.Hydromet/tree/data/county" target="_blank" rel="noopener">data branch</a>), <a href="https://waterdata.usgs.gov/monitoring-location/USGS-10168000/" target="_blank" rel="noopener">USGS 10168000</a>. Watershed: <a href="https://apps.nationalmap.gov/downloader/" target="_blank" rel="noopener">USGS WBD (National Map downloader)</a> HUC 160202040202. Hillshade: Esri.`,
-    `Code: <a href="https://github.com/Tyler-Y42/Alta.Hydromet" target="_blank" rel="noopener">github.com/Tyler-Y42/Alta.Hydromet</a>.`,
+    `Streamflow: <a href="https://rain-flow.saltlakecounty.gov/" target="_blank" rel="noopener">Salt Lake County Flood Control</a> (copied every 15 min to this site's <a href="https://github.com/TYoklavich/Alta.Hydromet/tree/data/county" target="_blank" rel="noopener">data branch</a>), <a href="https://waterdata.usgs.gov/monitoring-location/USGS-10168000/" target="_blank" rel="noopener">USGS 10168000</a>. Watershed: <a href="https://apps.nationalmap.gov/downloader/" target="_blank" rel="noopener">USGS WBD (National Map downloader)</a> HUC 160202040202. Hillshade: Esri.`,
+    `Code: <a href="https://github.com/TYoklavich/Alta.Hydromet" target="_blank" rel="noopener">github.com/TYoklavich/Alta.Hydromet</a>.`,
   ].join('<br>');
 }
 readHash(); initUI(); loadAll(); loadCams();

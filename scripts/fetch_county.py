@@ -45,7 +45,7 @@ SERIES = {
                    "f4ca7320-4f72-4552-b822-cb53e0fde0eb", 2, "03cfc591-bccc-4253-8125-c666cc81ba01", "cfs"),
 }
 
-UA = "Alta-Hydromet-dashboard/1.0 (github.com/Tyler-Y42/Alta.Hydromet)"
+UA = "Alta-Hydromet-dashboard/1.0 (github.com/TYoklavich/Alta.Hydromet)"
 
 
 # Since its 2026-11-18 certificate renewal the county server sends only its own certificate, not the

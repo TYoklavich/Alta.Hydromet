@@ -2,7 +2,7 @@
 """Copy PhenoCam daily summaries for the Sagehen Hydromet page.
 
 PhenoCam's archive CSVs (phenocam.nau.edu/data/archive/...) send no CORS header, so the
-Sagehen page (github.com/Tyler-Y42/Sagehen.Hydromet) can't read them from a browser. This
+Sagehen page (github.com/TYoklavich/Sagehen.Hydromet) can't read them from a browser. This
 rides along with the Alta county job, which a Cloudflare cron triggers every 15 minutes, and
 writes one small JSON to the data branch: <out>/sagehen/phenocam.json.
 
@@ -19,7 +19,7 @@ SITES = [  # (camera, ROI file stem, description)
     ("sagehen3", "sagehen3_GR_1001", "fen meadow, second view"),
 ]
 BASE = "https://phenocam.nau.edu/data/archive/{site}/ROI/{stem}_1day.csv"
-UA = {"User-Agent": "Sagehen.Hydromet data copy (github.com/Tyler-Y42/Sagehen.Hydromet)"}
+UA = {"User-Agent": "Sagehen.Hydromet data copy (github.com/TYoklavich/Sagehen.Hydromet)"}
 
 
 def get(url, method="GET"):

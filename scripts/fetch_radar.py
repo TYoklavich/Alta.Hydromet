@@ -34,7 +34,7 @@ from PIL import Image
 
 Z, TX, TY = 10, 194, 385
 FLOOR, CAP = 30.0, 53.0
-UA = "Alta-Hydromet-dashboard/1.0 (github.com/Tyler-Y42/Alta.Hydromet)"
+UA = "Alta-Hydromet-dashboard/1.0 (github.com/TYoklavich/Alta.Hydromet)"
 PAL_HEX = ("00000085718f85728f86738d87758b87768b887789897987897a878a7b858b7d848b7e848c7f828d81808d82808e837e8f847c8f857c90877b91887991"
            "8979928b77938d759691539894579b975b9d9a60a09d64a3a068a5a36da8a671aaa976adac7ab0af7eb2b283b7b88cbabb90bdbe94bfc199c2c49dc4c7a2"
            "c7caa6cacdaaccd0afd2d4b4cfd2b4c9ccb4c6c9b4c3c7b4c0c4b4bdc1b4b9beb4b6bbb4b3b9b4b0b6b4adb3b4aab0b4a4abb4a0a8b49da5b49aa2b497a0"
